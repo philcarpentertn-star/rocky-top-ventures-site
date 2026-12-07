@@ -1,7 +1,7 @@
 function updateCountdowns() {
   const now = new Date();
 
-  document.querySelectorAll('[data-tipoff], [data-opener-date]').forEach((card) => {
+  document.querySelectorAll('[data-kickoff], [data-tipoff], [data-opener-date]').forEach((card) => {
     const grid = card.querySelector('.countdown-grid');
 
     // Unannounced tipoff times use calendar days in the team's time zone.
@@ -24,9 +24,11 @@ function updateCountdowns() {
       return;
     }
 
-    const remaining = new Date(card.dataset.tipoff).getTime() - now.getTime();
+    const remaining = new Date(card.dataset.kickoff || card.dataset.tipoff).getTime() - now.getTime();
     if (remaining <= 0) {
-      grid.innerHTML = '<strong>Basketball season is underway!</strong>';
+      const message = document.createElement('strong');
+      message.textContent = card.dataset.countdownEnded || 'Basketball season is underway!';
+      grid.replaceChildren(message);
       return;
     }
 
